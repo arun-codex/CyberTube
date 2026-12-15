@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('CyberTube Routes & Navigation', () => {
-  test('Home page loads with terminal hero and core sections', async ({ page }) => {
+  test('Home page loads with study hero and core navigation', async ({ page }) => {
     await page.goto('/');
     await expect(page).toHaveTitle(/CyberTube/i);
 
@@ -12,9 +12,12 @@ test.describe('CyberTube Routes & Navigation', () => {
     // Navigation links in header
     const nav = page.locator('header nav');
     await expect(nav).toBeVisible();
-    await expect(page.locator('header nav a:has-text("Home")')).toBeVisible();
-    await expect(page.locator('header nav a:has-text("Library")')).toBeVisible();
-    await expect(page.locator('header nav a:has-text("Courses")')).toBeVisible();
+    await expect(page.locator('header a[href="/"]')).toBeVisible();
+    await nav.getByRole('button', { name: 'Learn' }).click();
+    await expect(nav.getByRole('link', { name: 'Courses', exact: true })).toBeVisible();
+    await nav.getByRole('button', { name: 'Reference' }).click();
+    await expect(nav.getByRole('link', { name: 'Study library' })).toBeVisible();
+    await page.keyboard.press('Escape');
     await expect(page.locator('header nav a:has-text("Discover")')).toBeVisible();
     await expect(page.locator('header a[href="/saved"]')).toBeVisible();
   });

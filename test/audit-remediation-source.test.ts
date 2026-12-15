@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const source=(p:string)=>readFileSync(p,'utf8');
 test('F02: private PDF requires authentication but never returns credentialed arbitrary-origin CORS',()=>{
@@ -22,7 +22,10 @@ test('F03: deployment version endpoint is read-only, no-store and does not inven
 test('F04: admin links resolve to existing management route and counts have no fabricated fallback',()=>{
   const p=source('app/admin/page.tsx');
   assert.match(p,/href="\/admin\/study-materials"/);
-  assert.doesNotMatch(p,/href="\/admin\/resources\/new"|href="\/admin\/submissions"/);
+  for (const route of ['/admin/study-materials', '/admin/resources/new', '/admin/submissions']) {
+    assert.ok(p.includes('href="'+route+'"'), route);
+    assert.ok(existsSync('app'+route+'/page.tsx'), route+' must resolve');
+  }
   assert.doesNotMatch(p,/\|\| 22/);
 });
 test('F05: native YouTube player covers its responsive viewport',()=>{

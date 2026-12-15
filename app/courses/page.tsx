@@ -11,7 +11,7 @@ export default async function CoursesPage() {
   const courses = await getAllCoursesWithDb();
 
   return (
-    <div className="container-max py-10">
+    <div className="mx-auto w-full max-w-[960px] px-5 sm:px-9 py-8 sm:py-14">
       <CoursesDirectoryView courses={courses} />
     </div>
   );

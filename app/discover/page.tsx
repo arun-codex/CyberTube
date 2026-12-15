@@ -445,7 +445,7 @@ function DiscoverContent() {
           />
           <button
             type="submit"
-            className="absolute right-1.5 top-1.5 rounded-lg bg-[var(--accent-cyan)] px-4 py-1.5 text-xs font-semibold text-[#090D14] hover:opacity-95"
+            className="absolute right-1.5 top-1.5 rounded-lg bg-[var(--accent-cyan)] px-4 py-1.5 text-xs font-semibold text-[var(--on-accent)] hover:opacity-95"
           >
             Search
           </button>
@@ -467,7 +467,7 @@ function DiscoverContent() {
                 onClick={() => navigate(tab.id, '')}
                 className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-mono font-medium transition-all border ${
                   isActive
-                    ? 'bg-[var(--accent-cyan)] text-[#090D14] border-[var(--accent-cyan)] font-semibold shadow-xs'
+                    ? 'bg-[var(--accent-cyan)] text-[var(--on-accent)] border-[var(--accent-cyan)] font-semibold shadow-xs'
                     : 'border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent-cyan)] bg-[var(--surface-subtle)]'
                 }`}
               >
@@ -543,7 +543,7 @@ function DiscoverContent() {
           />
 
           {/* Customize Interests Section */}
-          <details open className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] shadow-xs">
+          <details className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] shadow-xs">
             <summary className="cursor-pointer select-none px-4 py-3 text-xs font-mono font-medium text-[var(--text-secondary)] hover:text-[var(--accent-cyan)]">
               <span className="inline-flex items-center gap-2">
                 <Filter className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
@@ -619,7 +619,7 @@ function DiscoverContent() {
               </p>
               <Link
                 href="/login?redirect=/discover?tab=history"
-                className="inline-block rounded-xl bg-[var(--accent-cyan)] px-4 py-2 text-xs font-semibold text-[#090D14]"
+                className="inline-block rounded-xl bg-[var(--accent-cyan)] px-4 py-2 text-xs font-semibold text-[var(--on-accent)]"
               >
                 Sign In
               </Link>
@@ -771,7 +771,7 @@ function DiscoverContent() {
           {continueWatching && activeTab === 'for-you' && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--accent-cyan)]/30 bg-[var(--accent-cyan-subtle)] p-4 shadow-xs">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent-cyan)] text-[#090D14]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent-cyan)] text-[var(--on-accent)]">
                   <Play className="ml-0.5 h-4 w-4 fill-current" />
                 </span>
                 <div>
@@ -785,7 +785,7 @@ function DiscoverContent() {
               </div>
               <button
                 type="button"
-                className="rounded-lg bg-[var(--accent-cyan)] px-3.5 py-1.5 text-xs font-semibold text-[#090D14] hover:opacity-95"
+                className="rounded-lg bg-[var(--accent-cyan)] px-3.5 py-1.5 text-xs font-semibold text-[var(--on-accent)] hover:opacity-95"
                 onClick={() => playVideo(continueWatching)}
               >
                 Resume

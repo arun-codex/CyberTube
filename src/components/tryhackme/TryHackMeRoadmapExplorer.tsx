@@ -321,7 +321,7 @@ export function TryHackMeRoadmapExplorer() {
               className={
                 'px-3 py-2 rounded-lg text-xs font-semibold transition-colors border ' +
                 (level === option
-                  ? 'bg-[var(--accent-cyan)] text-[#090D14] border-[var(--accent-cyan)]'
+                  ? 'bg-[var(--accent-cyan)] text-[var(--on-accent)] border-[var(--accent-cyan)]'
                   : 'bg-[var(--surface-subtle)] text-[var(--text-secondary)] border-[var(--border)] hover:border-[var(--accent-cyan)]')
               }
             >

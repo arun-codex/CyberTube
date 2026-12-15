@@ -13,6 +13,7 @@ type TrackFilter = 'all' | CourseTrack;
 
 export const CoursesDirectoryView: React.FC<CoursesDirectoryViewProps> = ({ courses }) => {
   const [selectedTrack, setSelectedTrack] = useState<TrackFilter>('all');
+  const [query, setQuery] = useState('');
 
   const cybersecurityCourses = courses.filter(
     (c) => !c.track || c.track === 'cybersecurity'
@@ -21,6 +22,8 @@ export const CoursesDirectoryView: React.FC<CoursesDirectoryViewProps> = ({ cour
   const generalTechCourses = courses.filter((c) => c.track === 'general-technology');
 
   const filteredCourses = courses.filter((c) => {
+    const term = query.trim().toLowerCase();
+    if (term && ![c.title, c.shortDescription, c.instructor.name].some(value => value.toLowerCase().includes(term))) return false;
     if (selectedTrack === 'all') return true;
     if (selectedTrack === 'cybersecurity') return !c.track || c.track === 'cybersecurity';
     return c.track === selectedTrack;
@@ -56,31 +59,38 @@ export const CoursesDirectoryView: React.FC<CoursesDirectoryViewProps> = ({ cour
   return (
     <div className="space-y-8">
       {/* Header Banner */}
-      <div className="rounded-[8px] border border-[#e4e4ed] dark:border-[#243044] bg-[#f4f4f9] dark:bg-[#121A26] p-6 sm:p-8 space-y-4">
-        <h1 className="font-rajdhani text-3xl sm:text-4xl font-bold text-[#0F172A] dark:text-[#E6EDF3] tracking-tight">
+      <div className="space-y-3">
+        <h1 className="text-3xl sm:text-[42px] font-semibold text-[var(--text-primary)] tracking-tight">
           Courses
         </h1>
-        <p className="text-sm text-[#475569] dark:text-[#9BA8B7] max-w-2xl leading-relaxed">
+        <p className="text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed">
           Choose a track to find courses in cybersecurity, web development and computing.
         </p>
 
-        <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-mono text-[#64748B] dark:text-[#9BA8B7]">
+        <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-mono text-[var(--text-muted)]">
           <span>{courses.length} courses</span>
         </div>
       </div>
 
+      <div className="space-y-2">
+        <label htmlFor="course-search" className="block text-sm font-medium text-[var(--text-primary)]">Search courses</label>
+        <input id="course-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)}
+          placeholder="Title, topic or instructor" className="w-full min-h-11 rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] px-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]" />
+      </div>
+
       {/* Track Selection Tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#e4e4ed] dark:border-[#243044] pb-4">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-4">
         {tracks.map((track) => {
           const isActive = selectedTrack === track.id;
           return (
             <button
               key={track.id}
               onClick={() => setSelectedTrack(track.id)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-mono font-medium transition-colors ${
+              aria-pressed={isActive}
+              className={`inline-flex items-center gap-1.5 min-h-11 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                 isActive
-                  ? 'bg-[#303055] dark:bg-[#22D3EE] text-white dark:text-[#0B1018] border border-[#303055] dark:border-[#22D3EE]'
-                  : 'bg-white dark:bg-[#121A26] text-[#475569] dark:text-[#9BA8B7] border border-[#e4e4ed] dark:border-[#243044] hover:border-[#303055] dark:hover:border-[#22D3EE] hover:text-[#0F172A] dark:hover:text-[#E6EDF3]'
+                  ? 'bg-[var(--surface-subtle)] text-[var(--accent-cyan)] border border-[var(--accent-cyan)]'
+                  : 'bg-[var(--card-bg)] text-[var(--text-secondary)] border border-[var(--border)] hover:border-[var(--accent-cyan)] hover:text-[var(--text-primary)]'
               }`}
             >
               {track.icon}
@@ -88,8 +98,8 @@ export const CoursesDirectoryView: React.FC<CoursesDirectoryViewProps> = ({ cour
               <span
                 className={`ml-1 px-1.5 py-0.2 rounded-[4px] text-[10px] ${
                   isActive
-                    ? 'bg-white/20 dark:bg-[#0B1018]/20 text-white dark:text-[#0B1018]'
-                    : 'bg-[#f4f4f9] dark:bg-[#1A2433] text-[#64748B] dark:text-[#9BA8B7]'
+                    ? 'text-[var(--accent-cyan)]'
+                    : 'bg-[var(--surface-subtle)] text-[var(--text-muted)]'
                 }`}
               >
                 {track.count}
@@ -101,24 +111,25 @@ export const CoursesDirectoryView: React.FC<CoursesDirectoryViewProps> = ({ cour
 
       {/* Courses Catalog Grid */}
       <div className="space-y-6">
-        <div className="flex items-center justify-between border-b border-[#e4e4ed] dark:border-[#243044] pb-2">
-          <h2 className="font-rajdhani text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#E6EDF3] flex items-center gap-2">
+        <div className="flex items-center justify-between border-b border-[var(--border)] pb-2">
+          <h2 className="text-xl font-semibold text-[var(--text-primary)] flex items-center gap-2">
             Available Curricula
           </h2>
-          <span className="text-xs font-mono text-[#64748B] dark:text-[#9BA8B7]">
+          <span className="text-xs font-mono text-[var(--text-muted)]">
             Showing {filteredCourses.length} of {courses.length} courses
           </span>
         </div>
 
         {filteredCourses.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="divide-y divide-[var(--border)]" data-testid="course-index">
             {filteredCourses.map((course) => (
               <CourseCard key={course.id} course={course} />
             ))}
           </div>
         ) : (
-          <div className="text-center py-12 rounded-[8px] border border-dashed border-[#e4e4ed] dark:border-[#243044] bg-[#fbfbfe] dark:bg-[#121A26] text-xs font-mono text-[#64748B] dark:text-[#9BA8B7]">
-            No courses found in this learning track yet. Check back soon for new curriculum additions.
+          <div className="text-center py-12 rounded-xl border border-dashed border-[var(--border)] bg-[var(--card-bg)] text-xs font-mono text-[var(--text-muted)]">
+            No courses match your search and track.
+            <button type="button" className="block mx-auto mt-3 min-h-11 px-4 rounded-lg border border-[var(--border)] text-[var(--accent-cyan)]" onClick={() => { setQuery(''); setSelectedTrack('all'); }}>Clear filters</button>
           </div>
         )}
       </div>

@@ -201,7 +201,7 @@ export function AuthLegal({registering=false}:{registering?:boolean}){
 
 export const authSubmitClass=[
   'group flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl',
-  'bg-[var(--accent-cyan)] px-4 py-3 text-sm font-bold text-[#06141D]',
+  'bg-[var(--accent-cyan)] px-4 py-3 text-sm font-bold text-[var(--on-accent)]',
   'shadow-[0_10px_24px_-15px_rgba(8,145,178,0.8)]',
   'outline-none transition-[transform,box-shadow,background-color] duration-200',
   'hover:-translate-y-0.5 hover:bg-[var(--accent-cyan-hover)]',

@@ -110,7 +110,7 @@ export function SearchResultsPage() {
             <X className="w-4 h-4 text-[var(--text-secondary)]" />
           </button>}
         </label>
-        <button type="submit" className="rounded-xl px-6 py-3.5 bg-[var(--accent-cyan)] text-[#090D14] text-sm font-semibold hover:opacity-90">
+        <button type="submit" className="rounded-xl px-6 py-3.5 bg-[var(--accent-cyan)] text-[var(--on-accent)] text-sm font-semibold hover:opacity-90">
           Search
         </button>
       </form>
@@ -145,7 +145,7 @@ export function SearchResultsPage() {
                       onClick={() => navigate({ type: kind, page: 1 })}
                       className={'rounded-full border px-3 py-2 text-xs font-semibold transition-colors ' +
                         (type === kind
-                          ? 'bg-[var(--accent-cyan)] border-[var(--accent-cyan)] text-[#090D14]'
+                          ? 'bg-[var(--accent-cyan)] border-[var(--accent-cyan)] text-[var(--on-accent)]'
                           : 'bg-[var(--card-bg)] text-[var(--text-secondary)] border-[var(--border)] hover:border-[var(--accent-cyan)]')}>
                       {labels[kind] || kind} <span className="opacity-70">{count}</span>
                     </button>

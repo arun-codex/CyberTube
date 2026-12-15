@@ -239,7 +239,7 @@ export default function SkillsClientView({skills,resources}:Props){
       {Boolean(userId&&legacy.length&&sync==='cloud')&&<div className={surface+' flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between'}>
         <p className="text-sm text-[var(--text-secondary)]">Found {legacy.length} previously completed browser skills. Import them without overwriting cloud progress.</p>
         <button type="button" disabled={importing} onClick={()=>void importOld()}
-          className="rounded-xl bg-[var(--accent-cyan)] px-4 py-2 text-sm font-bold text-[#07131A] disabled:opacity-40">{importing?'Importing…':'Import old progress'}</button>
+          className="rounded-xl bg-[var(--accent-cyan)] px-4 py-2 text-sm font-bold text-[var(--on-accent)] disabled:opacity-40">{importing?'Importing…':'Import old progress'}</button>
       </div>}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
@@ -358,7 +358,7 @@ export default function SkillsClientView({skills,resources}:Props){
           {['all',...SKILL_CATEGORIES].map(cat=><button key={cat} type="button"
             aria-pressed={cat===category} onClick={()=>setCategory(cat)}
             className={'rounded-lg border px-3 py-2 text-xs font-semibold transition-colors '+(cat===category
-              ?'border-[var(--accent-cyan)] bg-[var(--accent-cyan)] text-[#08131B]'
+              ?'border-[var(--accent-cyan)] bg-[var(--accent-cyan)] text-[var(--on-accent)]'
               :'border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-cyan)]')}>
               {cat==='all'?'All categories':cat}
             </button>)}
@@ -419,7 +419,7 @@ export default function SkillsClientView({skills,resources}:Props){
                   <span className="text-[11px] text-[var(--text-muted)]">{note.length}/400 · No secrets or private evidence</span>
                   <button type="button" disabled={!canEdit||busy||note.trim()===item.evidence}
                     onClick={()=>void saveSkill(skill.id,level,note)}
-                    className="rounded-lg bg-[var(--accent-cyan)] px-4 py-2 text-xs font-bold text-[#08131B] disabled:opacity-40">
+                    className="rounded-lg bg-[var(--accent-cyan)] px-4 py-2 text-xs font-bold text-[var(--on-accent)] disabled:opacity-40">
                     Save note
                   </button>
                 </div>

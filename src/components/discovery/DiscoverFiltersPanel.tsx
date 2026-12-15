@@ -68,7 +68,7 @@ export function DiscoverFiltersPanel({
           <Filter className="h-4 w-4 text-[var(--accent-cyan)]" />
           <span>Advanced Discovery Filters</span>
           {activeCount > 0 && (
-            <span className="rounded-full bg-[var(--accent-cyan)] px-2 py-0.5 text-[10px] font-bold text-[#090D14]">
+            <span className="rounded-full bg-[var(--accent-cyan)] px-2 py-0.5 text-[10px] font-bold text-[var(--on-accent)]">
               {activeCount} active
             </span>
           )}
@@ -112,7 +112,7 @@ export function DiscoverFiltersPanel({
                     onClick={() => onChange({ type: fmt.id })}
                     className={`rounded-lg px-2.5 py-1 text-xs font-mono transition-colors border ${
                       filters.type === fmt.id
-                        ? 'bg-[var(--accent-cyan)] text-[#090D14] border-[var(--accent-cyan)] font-semibold'
+                        ? 'bg-[var(--accent-cyan)] text-[var(--on-accent)] border-[var(--accent-cyan)] font-semibold'
                         : 'border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent-cyan)]'
                     }`}
                   >
@@ -135,7 +135,7 @@ export function DiscoverFiltersPanel({
                     onClick={() => onChange({ kind: kind.id })}
                     className={`rounded-lg px-2.5 py-1 text-xs font-mono transition-colors border ${
                       filters.kind === kind.id
-                        ? 'bg-[var(--accent-cyan)] text-[#090D14] border-[var(--accent-cyan)] font-semibold'
+                        ? 'bg-[var(--accent-cyan)] text-[var(--on-accent)] border-[var(--accent-cyan)] font-semibold'
                         : 'border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent-cyan)]'
                     }`}
                   >
@@ -158,7 +158,7 @@ export function DiscoverFiltersPanel({
                     onClick={() => onChange({ sort: opt.id })}
                     className={`rounded-lg px-2.5 py-1 text-xs font-mono transition-colors border ${
                       filters.sort === opt.id
-                        ? 'bg-[var(--accent-cyan)] text-[#090D14] border-[var(--accent-cyan)] font-semibold'
+                        ? 'bg-[var(--accent-cyan)] text-[var(--on-accent)] border-[var(--accent-cyan)] font-semibold'
                         : 'border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent-cyan)]'
                     }`}
                   >
