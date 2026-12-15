@@ -24,9 +24,12 @@ test('version response contains only safe metadata and never claims unknown buil
   expect(res.status()).toBe(200);
   const body=await res.json();
   expect(body.application).toBe('CyberTube');
-  expect([null,'string'].includes(typeof body.gitCommitSha==='object'?null:typeof body.gitCommitSha)).toBe(true);
+  expect(Object.keys(body).sort()).toEqual(['application','buildTimestamp','commitSha','deploymentEnvironment','gitCommitSha']);
+  expect(body.commitSha).toBe(body.gitCommitSha);
+  if (body.gitCommitSha !== null) expect(body.gitCommitSha).toMatch(/^[a-f0-9]{40}$/i);
   expect(res.headers()['cache-control']).toMatch(/no-store/);
-  expect(body.checkedAt).toBeTruthy();
+  if (body.buildTimestamp !== null) expect(new Date(body.buildTimestamp).toISOString()).toBe(body.buildTimestamp);
+  expect(typeof body.deploymentEnvironment).toBe('string');
 });
 test('private PDF preflight cannot authorize a foreign origin',async({request})=>{
   const res=await request.fetch('/api/study-materials/unlisted-document/pdf',{

@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 import { COURSES } from '@/data/courses';
 import { INITIAL_RESOURCES } from '@/data/resources';
-import { getAllAuthoritativePaths } from '@/lib/authoritativeCatalog';
+import { getAllAuthoritativePaths, getAllAuthoritativeResources } from '@/lib/authoritativeCatalog';
 import { Course } from '@/types/course';
 import { Resource } from '@/types/resource';
 import { CANONICAL_ORIGIN } from '@/lib/canonicalUrl';
@@ -86,18 +86,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/login`,
+      url: `${baseUrl}/domains`,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
-      url: `${baseUrl}/register`,
+      url: `${baseUrl}/support`,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
   ];
 
-  const pathRoutes: MetadataRoute.Sitemap = getAllAuthoritativePaths().map((lp) => ({
+  const pathRoutes: MetadataRoute.Sitemap = getAllAuthoritativePaths().filter((lp) => (lp.steps?.length ?? 0) > 0).map((lp) => ({
     url: `${baseUrl}/learning-paths/${lp.slug}`,
     changeFrequency: 'weekly',
     priority: 0.85,
@@ -115,5 +115,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...pathRoutes, ...courseRoutes, ...resourceRoutes];
+  const libraryRoutes: MetadataRoute.Sitemap = getAllAuthoritativeResources().map((resource) => ({
+    url: `${baseUrl}/library/${resource.id}`,
+    changeFrequency: 'weekly',
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...pathRoutes, ...courseRoutes, ...resourceRoutes, ...libraryRoutes];
 }
