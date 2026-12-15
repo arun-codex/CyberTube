@@ -30,21 +30,17 @@ Other sections include [Study Materials](https://cybertube-mu.vercel.app/study-m
 
 ### Cybersecurity courses and learning progress
 
-- Structured lessons, modules, learning objectives, quizzes and hands-on exercises.
+- Structured lessons, modules, learning objectives and hands-on exercises.
 - Curricula covering **Cybersecurity: Zero to Advanced**, **SOC/SIEM**, **Incident Response**, **Linux**, **Windows Security**, and **Network Packet Forensics**, alongside additional educational tracks.
 - YouTube-supported course videos with playback/resume and progress tracking where available.
 - Signed-in learner progress synchronized through Supabase; relevant guest features may use browser-local storage.
 
 Course content is managed in `src/data/courses.ts`, dedicated course data modules, and Supabase course/lesson tables. Course visibility and available content depend on the published state and associated source metadata.
 
-### Course quizzes and MERN playlist learning path
+### Open lesson access and MERN playlist learning path
 
-- Every course now uses the correct quiz grading flow: **general-course server grading** or **protected Storytelling assessment** with its existing prerequisite checks.
-- **Start Quiz** in the curriculum opens the assessment directly, scrolls to the questions and skips the lesson video while quiz mode is selected.
-- Signed-in users' general-course best scores are stored with RLS in Supabase; guests can still complete locally graded-after-server-response quizzes. Quiz results remain self-assessed learning indicators, not formal certificates.
-- The [MERN Full Stack course](/courses/mern-full-stack-course-with-ai) includes all 34 cataloged source videos from the official playlist (`PLQl7ZDyS2qk8`), organized across 5 comprehensive modules (Web Foundations, JavaScript Mastery, React Frontend, Backend & Database, and AI Engineering) with authoritative module quizzes.
-
-See [quiz fix and MERN upgrade notes](docs/universal-course-quiz-fix-mern-upgrade.md).
+- All published lessons are accessible without quiz gates. Quiz submission endpoints are intentionally retired (HTTP 410).
+- The [MERN Full Stack course](https://cybertube-mu.vercel.app/courses/mern-full-stack-course-with-ai) preserves all 34 cataloged source videos across five modules.
 
 ### Practical Labs: TryHackMe Free Labs
 
