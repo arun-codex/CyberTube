@@ -59,8 +59,8 @@ export const CoursesDirectoryView: React.FC<CoursesDirectoryViewProps> = ({ cour
   return (
     <div className="space-y-8">
       {/* Header Banner */}
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6 sm:p-8 space-y-4">
-        <h1 className="font-rajdhani text-3xl sm:text-4xl font-bold text-[var(--text-primary)] tracking-tight">
+      <div className="space-y-3">
+        <h1 className="text-3xl sm:text-[42px] font-semibold text-[var(--text-primary)] tracking-tight">
           Courses
         </h1>
         <p className="text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed">
@@ -87,9 +87,9 @@ export const CoursesDirectoryView: React.FC<CoursesDirectoryViewProps> = ({ cour
               key={track.id}
               onClick={() => setSelectedTrack(track.id)}
               aria-pressed={isActive}
-              className={`inline-flex items-center gap-1.5 min-h-11 px-3 py-2 rounded-lg text-xs font-mono font-medium transition-colors ${
+              className={`inline-flex items-center gap-1.5 min-h-11 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                 isActive
-                  ? 'bg-[var(--accent-cyan)] text-[var(--on-accent)] border border-[var(--accent-cyan)]'
+                  ? 'bg-[var(--surface-subtle)] text-[var(--accent-cyan)] border border-[var(--accent-cyan)]'
                   : 'bg-[var(--card-bg)] text-[var(--text-secondary)] border border-[var(--border)] hover:border-[var(--accent-cyan)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -98,7 +98,7 @@ export const CoursesDirectoryView: React.FC<CoursesDirectoryViewProps> = ({ cour
               <span
                 className={`ml-1 px-1.5 py-0.2 rounded-[4px] text-[10px] ${
                   isActive
-                    ? 'text-[var(--on-accent)]'
+                    ? 'text-[var(--accent-cyan)]'
                     : 'bg-[var(--surface-subtle)] text-[var(--text-muted)]'
                 }`}
               >
@@ -112,7 +112,7 @@ export const CoursesDirectoryView: React.FC<CoursesDirectoryViewProps> = ({ cour
       {/* Courses Catalog Grid */}
       <div className="space-y-6">
         <div className="flex items-center justify-between border-b border-[var(--border)] pb-2">
-          <h2 className="font-rajdhani text-xl sm:text-2xl font-bold text-[var(--text-primary)] flex items-center gap-2">
+          <h2 className="text-xl font-semibold text-[var(--text-primary)] flex items-center gap-2">
             Available Curricula
           </h2>
           <span className="text-xs font-mono text-[var(--text-muted)]">
@@ -121,7 +121,7 @@ export const CoursesDirectoryView: React.FC<CoursesDirectoryViewProps> = ({ cour
         </div>
 
         {filteredCourses.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="divide-y divide-[var(--border)]" data-testid="course-index">
             {filteredCourses.map((course) => (
               <CourseCard key={course.id} course={course} />
             ))}

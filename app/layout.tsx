@@ -46,7 +46,7 @@ export default function RootLayout({
       <body className="bg-canvas text-text-secondary min-h-screen flex flex-col font-sans selection:bg-surface selection:text-text-primary transition-colors duration-150">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
           disableTransitionOnChange={false}
         >

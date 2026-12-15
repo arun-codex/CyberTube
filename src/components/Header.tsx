@@ -82,13 +82,13 @@ export function Header() {
   ];
   const navLink = (label: string, href: string) => (
     <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}
-      className="block rounded px-3 py-2 text-sm hover:bg-[var(--surface-subtle)] aria-[current=page]:font-bold"
+      className="block rounded px-3 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--accent-cyan)] aria-[current=page]:font-bold aria-[current=page]:text-[var(--accent-cyan)]"
       onClick={() => { setExploreMenuOpen(null); setMobileMenuOpen(false); }}>{label}</Link>
   );
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-[var(--canvas)]/85 backdrop-blur-xl border-b border-[var(--border)] transition-colors shadow-[0_1px_3px_0_rgba(0,0,0,0.02)]">
+      <header className="sticky top-0 z-40 w-full bg-[var(--canvas)] border-b border-[var(--border)] transition-colors">
         <div className="container-max">
           <div className="flex items-center justify-between h-16 min-w-0">
             {/* Logo & Brand Identity */}
@@ -102,9 +102,7 @@ export function Header() {
                   <span className="font-sans font-bold text-base tracking-tight text-[var(--text-primary)]">
                     CyberTube
                   </span>
-                  <span className="text-[10px] font-mono text-[var(--accent-cyan)] font-semibold uppercase tracking-wider">
-                    edu
-                  </span>
+
                 </div>
               </Link>
 

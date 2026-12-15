@@ -56,3 +56,18 @@ test('course search combines with track filters and can be cleared', async ({ pa
   await expect(search).toHaveValue('');
   await expect(cards.first()).toBeVisible();
 });
+
+test('reading-focused homepage and catalog keep teaching content reachable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.getByTestId('learning-index')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Courses by topic' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Learning paths' })).toBeVisible();
+  await page.getByRole('link', { name: 'Browse all courses', exact: true }).click();
+  const index = page.getByTestId('course-index');
+  await expect(index).toBeVisible();
+  const course = index.locator('[data-testid^="course-card-"]').first();
+  await expect(course.getByRole('heading')).toBeVisible();
+  await expect(course.locator('[data-testid^="course-action-btn-"]')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(392);
+});

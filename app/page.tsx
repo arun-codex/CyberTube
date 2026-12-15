@@ -1,325 +1,112 @@
-import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Terminal, Network, ShieldCheck, FileText, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { getAllAuthoritativePaths, getAuthoritativeResourceById } from '@/lib/authoritativeCatalog';
 import { SupportCyberTubeButton } from '@/components/support/SupportCyberTubeButton';
 
-export default function HomePage() {
-  const jeremyCcna = getAuthoritativeResourceById('net-01');
-  const linuxFoundations = getAuthoritativeResourceById('lin-01');
-  const paths = getAllAuthoritativePaths().filter((p) => p.steps && p.steps.length > 0);
+const topics = [
+  {
+    title: 'Networking Fundamentals & CCNA',
+    href: '/library/net-01',
+    description: 'Understand TCP/IP, subnetting and switching with Jeremy’s IT Lab, Packet Tracer exercises and flashcards.',
+    meta: 'Beginner · Complete track',
+  },
+  {
+    title: 'Linux Systems Administration & Security',
+    href: '/courses/linux-zero-to-advanced?lesson=m01-l1-what-is-a-linux-distribution',
+    description: 'Learn the shell, permissions, system services and server hardening through structured lessons and practical work.',
+    meta: 'Beginner to intermediate · 24 weeks',
+  },
+  {
+    title: 'Packet Analysis with Wireshark',
+    href: '/courses/network-packet-analysis-masterclass',
+    description: 'Investigate real PCAP captures, protocol negotiations and forensic anomalies.',
+    meta: 'Intermediate to advanced · Masterclass',
+  },
+];
 
-  const featuredGoals = [
-    {
-      title: 'Networking Fundamentals & CCNA',
-      creator: "Jeremy's IT Lab",
-      level: 'Beginner',
-      duration: 'Complete Track',
-      detail: 'Build a solid foundation in TCP/IP, subnetting, and switching with included Packet Tracer labs and spaced-repetition Anki flashcards.',
-      href: '/library/net-01',
-      actionLabel: 'View course',
-      icon: Network,
-    },
-    {
-      title: 'Linux Systems Administration & Security',
-      creator: 'Learn Linux TV & Open Community',
-      level: 'Beginner to Intermediate',
-      duration: '24 Weeks',
-      detail: 'Master bash navigation, file permissions, systemd daemons, and server hardening audits leading to an end-to-end capstone.',
-      href: '/courses/linux-zero-to-advanced?lesson=m01-l1-what-is-a-linux-distribution',
-      actionLabel: 'Open first lesson',
-      icon: Terminal,
-    },
-    {
-      title: 'Packet Analysis with Wireshark',
-      creator: 'Netsec Explained',
-      level: 'Intermediate to Advanced',
-      duration: 'Masterclass',
-      detail: 'Open real-world PCAP packet captures in Wireshark and trace protocol negotiations, handshakes, and forensic anomalies.',
-      href: '/courses/network-packet-analysis-masterclass',
-      actionLabel: 'Start masterclass',
-      icon: ShieldCheck,
-    },
-  ];
+const references = [
+  { title: 'TryHackMe Free Rooms', href: '/labs', description: 'Find authorized practical rooms and challenges.' },
+  { title: 'Bug Bounty Study Library', href: '/library', description: 'Read technical guides and vulnerability writeups.' },
+  { title: 'Security Cheat Sheets', href: '/cheat-sheets', description: 'Look up Linux commands, ports and protocols.' },
+  { title: 'Cybersecurity Glossary', href: '/glossary', description: 'Find clear definitions of security terminology.' },
+];
+
+export default function HomePage() {
+  const ccna = getAuthoritativeResourceById('net-01');
+  const paths = getAllAuthoritativePaths().filter((p) => p.steps && p.steps.length > 0);
+  const linkStyle = 'font-medium text-[var(--accent-cyan)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-current';
 
   return (
-    <div className="container-max py-5 sm:py-12 space-y-12">
-      {/* Editorial Starter Hero */}
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 sm:p-10 lg:p-12 shadow-sm space-y-6">
-        <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface-subtle)] border border-[var(--border)] text-xs font-mono text-[var(--accent-cyan)] font-medium">
-            <span>Free & Open Curriculum</span>
-            <span aria-hidden="true">•</span>
-            <span>No Account Required to Start</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--text-primary)]">
-            Study cybersecurity
-          </h1>
-          <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-            Learn with curated courses and hands-on labs. Start with networking or Linux, then build toward SOC analyst and security roles.
+    <div className="mx-auto w-full max-w-[960px] px-5 sm:px-9 py-8 sm:py-14 space-y-10" data-testid="learning-index">
+      <section aria-labelledby="home-title" className="space-y-5">
+        <h1 id="home-title" className="text-3xl sm:text-[42px] leading-[1.15] tracking-tight font-semibold text-[var(--text-primary)]">
+          Learn cybersecurity, one skill at a time.
+        </h1>
+        <p className="max-w-2xl text-base leading-7 text-[var(--text-secondary)]">
+          Follow structured courses, build practical skills, and work toward a career in security. Start with networking and Linux, then explore the disciplines that interest you.
+        </p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <Link href="/library/net-01" className="inline-flex min-h-11 items-center gap-2 px-4 rounded-md bg-[var(--accent-cyan)] text-[var(--on-accent)] font-medium text-sm hover:bg-[var(--accent-cyan-hover)]">
+            Start with Networking <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <Link href="/courses/linux-zero-to-advanced?lesson=m01-l1-what-is-a-linux-distribution" className={linkStyle + ' inline-flex min-h-11 items-center text-sm'}>Or Start with Linux</Link>
+          <Link href="/courses" className={linkStyle + ' inline-flex min-h-11 items-center text-sm'}>Browse all courses</Link>
+        </div>
+        <div className="border-l-2 border-[var(--accent-cyan)] pl-4 py-1 space-y-1">
+          <h2 className="text-base font-semibold">New to cybersecurity? Start here.</h2>
+          <p className="text-sm leading-6 text-[var(--text-secondary)]">
+            <Link href="/library/net-01" className={linkStyle}>{ccna?.title || 'Complete CCNA 200-301 Course'}</Link> — {ccna?.creator || 'Jeremy’s IT Lab'}. Learn how data moves across networks before moving into security.
           </p>
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Link
-              href="/library/net-01"
-              className="inline-flex items-center gap-2 min-h-11 px-5 py-3 rounded-lg bg-[var(--accent-cyan)] text-[var(--on-accent)] text-sm font-semibold hover:opacity-90 transition-opacity shadow-sm"
-            >
-              <span>Start with Networking</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/courses/linux-zero-to-advanced?lesson=m01-l1-what-is-a-linux-distribution"
-              className="inline-flex items-center gap-2 min-h-11 px-4 py-3 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] text-sm font-medium text-[var(--text-primary)] hover:border-[var(--accent-cyan)] transition-colors"
-            >
-              <span>Or Start with Linux</span>
-            </Link>
-            <Link
-              href="/courses"
-              className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 ml-1"
-            >
-              Browse all courses
-            </Link>
-          </div>
-        </div>
-
-        {/* Editor's Recommended Starter Card */}
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-6 sm:p-7 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
-            <div>
-              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
-                Recommended for beginners
-              </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mt-1">
-                New to cybersecurity? Start here.
-              </h2>
-            </div>
-            <span className="text-xs font-mono text-[var(--text-muted)] self-start sm:self-auto">
-              CCNA 200-301 · Free Video Course
-            </span>
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="text-base sm:text-lg font-semibold text-[var(--text-primary)]">
-              {jeremyCcna?.title || "Complete CCNA 200-301 Course"} — {jeremyCcna?.creator || "Jeremy's IT Lab"}
-            </h3>
-            <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-3xl">
-              Understanding how data moves across a network is the bedrock of all cybersecurity work. This course pairs structured lessons with guided Packet Tracer configuration labs and Anki flashcards so you retain every concept.
-            </p>
-          </div>
-
-
         </div>
       </section>
 
-      {/* Courses by Topic / Learner Goal */}
-      <section className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
-              Courses by topic
-            </h2>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
-              Focused curricula across core security disciplines with lab exercises and verified instructors.
-            </p>
-          </div>
-          <Link
-            href="/courses"
-            className="text-xs font-semibold text-[var(--accent-cyan)] hover:underline inline-flex items-center gap-1 shrink-0"
-          >
-            <span>Browse all courses</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+      <section aria-labelledby="topics-title" className="border-t border-[var(--border)] pt-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="topics-title" className="text-xl font-semibold">Courses by topic</h2>
+          <Link href="/courses" className={linkStyle + ' text-sm'}>View course catalog <ArrowUpRight size={14} className="inline" aria-hidden="true" /></Link>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredGoals.map((c) => {
-            const Icon = c.icon;
-            return (
-              <div
-                key={c.href}
-                className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6 flex flex-col justify-between hover:border-[var(--accent-cyan)] transition-all duration-150 shadow-xs group"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="p-2 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border)] text-[var(--accent-cyan)]">
-                      <Icon className="w-4 h-4" />
-                    </span>
-                    <span className="text-[11px] font-mono text-[var(--text-muted)]">
-                      {c.level}
-                    </span>
-                  </div>
-
-                  <div className="space-y-1">
-                    <h3 className="font-semibold text-base text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">
-                      <Link href={c.href}>{c.title}</Link>
-                    </h3>
-                    <p className="text-xs font-mono text-[var(--text-muted)]">
-                      {c.creator}
-                    </p>
-                  </div>
-
-                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    {c.detail}
-                  </p>
-                </div>
-
-                <div className="pt-5 mt-4 border-t border-[var(--border)] flex items-center justify-between">
-                  <span className="text-xs font-mono text-[var(--text-muted)]">{c.duration}</span>
-                  <Link
-                    href={c.href}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] hover:underline"
-                  >
-                    <span>{c.actionLabel}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Learning Paths */}
-      <section className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
-              Learning paths
-            </h2>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
-              Multi-month roadmaps with sequenced study milestones from foundations to advanced specializations.
-            </p>
-          </div>
-          <Link
-            href="/learning-paths"
-            className="text-xs font-semibold text-[var(--accent-cyan)] hover:underline inline-flex items-center gap-1 shrink-0"
-          >
-            <span>See all paths</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {paths.map((p) => (
-            <div
-              key={p.id}
-              className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6 flex flex-col justify-between hover:border-[var(--accent-cyan)] transition-all shadow-xs"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-mono font-semibold uppercase px-2 py-0.5 rounded bg-[var(--surface-subtle)] border border-[var(--border)] text-[var(--accent-cyan)]">
-                    {p.level}
-                  </span>
-                  <span className="text-xs font-mono text-[var(--text-muted)]">
-                    {p.duration}
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="text-lg font-bold text-[var(--text-primary)]">
-                    {p.title}
-                  </h3>
-                  <p className="text-xs text-[var(--accent-cyan)] font-medium mt-0.5">
-                    {p.subtitle}
-                  </p>
-                </div>
-
-                <p className="text-xs text-[var(--text-secondary)] leading-relaxed line-clamp-2">
-                  {p.description}
-                </p>
-
-                <div className="pt-2 text-xs font-mono text-[var(--text-muted)]">
-                  {p.steps?.length || 0} sequential learning milestones
-                </div>
-              </div>
-
-              <div className="pt-4 mt-4 border-t border-[var(--border)] flex items-center justify-between">
-                <span className="text-xs text-[var(--text-muted)]">Syllabus ready</span>
-                <Link
-                  href={`/learning-paths/${p.slug}`}
-                  aria-label={`Preview syllabus for ${p.title}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-cyan)] transition-colors"
-                >
-                  <span>Preview syllabus</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
+        <ul className="mt-3 divide-y divide-[var(--border)]">
+          {topics.map((topic) => (
+            <li key={topic.href} className="py-4">
+              <h3 className="text-base"><Link className={linkStyle} href={topic.href}>{topic.title}</Link></h3>
+              <p className="mt-1 text-sm leading-6">{topic.description}</p>
+              <p className="mt-1 text-xs text-[var(--text-muted)]">{topic.meta}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* Practice Labs & Study References */}
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-6 sm:p-8 space-y-6">
-        <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] tracking-tight">
-            Hands-on practice & study references
-          </h2>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
-            Complement your video studies with authorized practical environments and instant reference materials.
-          </p>
+      <section aria-labelledby="paths-title" className="border-t border-[var(--border)] pt-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="paths-title" className="text-xl font-semibold">Learning paths</h2>
+          <Link href="/learning-paths" className={linkStyle + ' text-sm'}>See all paths</Link>
         </div>
+        <p className="mt-2 text-sm leading-6">Follow a study sequence from fundamentals to a specialization.</p>
+        <ul className="mt-3 divide-y divide-[var(--border)]">
+          {paths.map((path) => (
+            <li key={path.id} className="py-4">
+              <h3 className="text-base"><Link href={`/learning-paths/${path.slug}`} aria-label={`Preview syllabus for ${path.title}`} className={linkStyle}>{path.title}</Link></h3>
+              <p className="mt-1 text-sm leading-6">{path.description}</p>
+              <p className="mt-1 text-xs text-[var(--text-muted)]">{path.level} · {path.duration} · {path.steps?.length || 0} milestones</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Link
-            href="/labs"
-            className="p-4 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] hover:border-[var(--accent-cyan)] transition-colors group space-y-2"
-          >
-            <div className="text-xs font-mono font-semibold uppercase text-[var(--accent-cyan)]">Practical Labs</div>
-            <h3 className="font-semibold text-sm text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">
-              TryHackMe Free Rooms
-            </h3>
-            <p className="text-xs text-[var(--text-secondary)] line-clamp-2">
-              Source-listed, zero-cost practical rooms and target challenges.
-            </p>
-          </Link>
+      <section aria-labelledby="practice-title" className="border-t border-[var(--border)] pt-6">
+        <h2 id="practice-title" className="text-xl font-semibold">Hands-on practice &amp; study references</h2>
+        <ul className="mt-3 space-y-3">
+          {references.map((item) => (
+            <li key={item.href} className="text-sm leading-6">
+              <Link href={item.href} className={linkStyle}>{item.title}</Link><span> — {item.description}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-          <Link
-            href="/library"
-            className="p-4 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] hover:border-[var(--accent-cyan)] transition-colors group space-y-2"
-          >
-            <div className="text-xs font-mono font-semibold uppercase text-[var(--accent-cyan)]">Reference Library</div>
-            <h3 className="font-semibold text-sm text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">
-              Bug Bounty Study Library
-            </h3>
-            <p className="text-xs text-[var(--text-secondary)] line-clamp-2">
-              Searchable technical guides and vulnerability writeups.
-            </p>
-          </Link>
-
-          <Link
-            href="/cheat-sheets"
-            className="p-4 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] hover:border-[var(--accent-cyan)] transition-colors group space-y-2"
-          >
-            <div className="text-xs font-mono font-semibold uppercase text-[var(--accent-cyan)]">Quick Lookup</div>
-            <h3 className="font-semibold text-sm text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">
-              Security Cheat Sheets
-            </h3>
-            <p className="text-xs text-[var(--text-secondary)] line-clamp-2">
-              Essential Linux command-line triage, ports, and protocols.
-            </p>
-          </Link>
-
-          <Link
-            href="/glossary"
-            className="p-4 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] hover:border-[var(--accent-cyan)] transition-colors group space-y-2"
-          >
-            <div className="text-xs font-mono font-semibold uppercase text-[var(--accent-cyan)]">Terminology</div>
-            <h3 className="font-semibold text-sm text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">
-              Cybersecurity Glossary
-            </h3>
-            <p className="text-xs text-[var(--text-secondary)] line-clamp-2">
-              Plain-English definitions and analogies for core terms.
-            </p>
-          </Link>
-        </div>
-
-        {/* Support Callout */}
-        <div className="pt-4 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-xs text-[var(--text-secondary)]">
-            CyberTube is maintained as an open educational resource with no ads and no tracking paywalls.
-          </p>
-          <SupportCyberTubeButton variant="secondary" />
-        </div>
+      <section className="border-t border-[var(--border)] pt-6 flex flex-wrap items-center justify-between gap-4">
+        <p className="text-sm leading-6 max-w-xl">CyberTube is maintained as an open educational resource.</p>
+        <SupportCyberTubeButton variant="secondary" />
       </section>
     </div>
   );
