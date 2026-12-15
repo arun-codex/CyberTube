@@ -83,7 +83,7 @@ export function SupportCyberTubeButton({ variant = 'primary', className = '' }: 
         'text-sm font-semibold transition-colors duration-150 focus-visible:outline-2',
         'focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cyan)]',
         variant === 'primary'
-          ? 'bg-[var(--accent-cyan)] text-[#07121B] hover:bg-[var(--accent-cyan-hover)]'
+          ? 'bg-[var(--accent-cyan)] text-[var(--on-accent)] hover:bg-[var(--accent-cyan-hover)]'
           : 'border border-[var(--border-strong)] bg-[var(--card-bg)] text-[var(--text-primary)] hover:border-[#d7a268]',
         className,
       ].join(' ')}

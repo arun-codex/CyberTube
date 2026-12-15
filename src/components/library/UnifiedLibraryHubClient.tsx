@@ -155,7 +155,7 @@ export function UnifiedLibraryHubClient({
           <Bookmark className="w-3.5 h-3.5 text-[var(--accent-cyan)]" />
           <span>My Learning / Saved</span>
           {bookmarks.length > 0 && (
-            <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-[var(--accent-cyan)] text-[#090D14] font-bold">
+            <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-[var(--accent-cyan)] text-[var(--on-accent)] font-bold">
               {bookmarks.length}
             </span>
           )}
@@ -187,7 +187,7 @@ export function UnifiedLibraryHubClient({
               </p>
               <Link
                 href="/login?redirect=%2Flibrary"
-                className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[var(--accent-cyan)] px-5 py-2.5 text-sm font-semibold text-[#07121B] hover:opacity-90"
+                className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[var(--accent-cyan)] px-5 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90"
               >
                 Sign in to open the library <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -210,7 +210,7 @@ export function UnifiedLibraryHubClient({
             </div>
             <Link
               href="/courses"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--accent-cyan)] text-[#090D14] text-xs font-semibold hover:opacity-90 transition-opacity shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--accent-cyan)] text-[var(--on-accent)] text-xs font-semibold hover:opacity-90 transition-opacity shrink-0"
             >
               <span>Explore all courses</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -242,7 +242,7 @@ export function UnifiedLibraryHubClient({
             </div>
             <Link
               href="/learning-paths"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--accent-cyan)] text-[#090D14] text-xs font-semibold hover:opacity-90 transition-opacity shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--accent-cyan)] text-[var(--on-accent)] text-xs font-semibold hover:opacity-90 transition-opacity shrink-0"
             >
               <span>View all roadmaps</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -383,7 +383,7 @@ export function UnifiedLibraryHubClient({
                       </div>
                       <Link
                         href={`/study-materials/bug-bounty/${doc.id}?page=${prog.last_page}`}
-                        className="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-lg bg-[var(--accent-cyan)] hover:bg-[var(--accent-cyan-hover)] text-[#090D14] text-xs font-bold transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-lg bg-[var(--accent-cyan)] hover:bg-[var(--accent-cyan-hover)] text-[var(--on-accent)] text-xs font-bold transition-colors"
                       >
                         <span>Resume Page {prog.last_page}</span>
                         <ArrowRight className="w-3.5 h-3.5" />

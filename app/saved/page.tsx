@@ -217,7 +217,7 @@ export default function SavedResourcesPage() {
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/courses"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--accent-cyan)] text-[#090D14] text-xs font-semibold min-h-[40px] hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--accent-cyan)] text-[var(--on-accent)] text-xs font-semibold min-h-[40px] hover:opacity-90 transition-opacity"
               >
                 Browse courses
               </Link>

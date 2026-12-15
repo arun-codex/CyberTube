@@ -314,7 +314,7 @@ export function StudyDashboardClient({
             <Link
               href={`/study-materials/bug-bounty/${continueReadingDoc.doc.id}?page=${continueReadingDoc.progress.last_page}`}
             >
-              <Button size="sm" className="bg-[var(--accent-cyan)] hover:bg-[var(--accent-cyan-hover)] text-[#090D14] font-semibold gap-2 shadow-sm">
+              <Button size="sm" className="bg-[var(--accent-cyan)] hover:bg-[var(--accent-cyan-hover)] text-[var(--on-accent)] font-semibold gap-2 shadow-sm">
                 <span>Resume Page {continueReadingDoc.progress.last_page}</span>
                 <ArrowRight className="w-4 h-4" />
               </Button>
@@ -461,7 +461,7 @@ export function StudyDashboardClient({
             onClick={() => setSelectedCategory('all')}
             className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
               selectedCategory === 'all'
-                ? 'bg-[var(--accent-cyan)] text-[#090D14] font-semibold'
+                ? 'bg-[var(--accent-cyan)] text-[var(--on-accent)] font-semibold'
                 : 'bg-[var(--surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)]'
             }`}
           >
@@ -474,7 +474,7 @@ export function StudyDashboardClient({
               onClick={() => setSelectedCategory(cat.slug)}
               className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                 selectedCategory === cat.slug
-                  ? 'bg-[var(--accent-cyan)] text-[#090D14] font-semibold'
+                  ? 'bg-[var(--accent-cyan)] text-[var(--on-accent)] font-semibold'
                   : 'bg-[var(--surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)]'
               }`}
             >
@@ -592,7 +592,7 @@ export function StudyDashboardClient({
                     </span>
 
                     <Link href={`/study-materials/bug-bounty/${doc.id}?page=${lastPage}`}>
-                      <Button size="sm" variant="outline" className="h-7 text-xs px-2.5 group-hover:bg-[var(--accent-cyan)] group-hover:text-[#090D14] group-hover:border-[var(--accent-cyan)] transition-all">
+                      <Button size="sm" variant="outline" className="h-7 text-xs px-2.5 group-hover:bg-[var(--accent-cyan)] group-hover:text-[var(--on-accent)] group-hover:border-[var(--accent-cyan)] transition-all">
                         {completionPercent > 0 ? 'Continue' : 'Read Now'} →
                       </Button>
                     </Link>

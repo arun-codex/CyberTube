@@ -731,7 +731,7 @@ export function PdfReader({ documentId, initialTitle, initialPage = 1, initialSe
               type="button"
               onClick={handleToggleFitToWidth}
               className={`px-2 py-1 text-[11px] font-mono font-medium rounded ${
-                fitToWidth ? 'bg-[var(--accent-cyan)] text-[#090D14]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                fitToWidth ? 'bg-[var(--accent-cyan)] text-[var(--on-accent)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               {fitToWidth ? 'Fit' : `${Math.round(scale * 100)}%`}

@@ -204,7 +204,7 @@ export function AdminStudyMaterialsClient({
                 type="file"
                 accept=".pdf,application/pdf"
                 onChange={(e) => setFile(e.target.files?.[0] || null)}
-                className="w-full text-xs text-[var(--text-primary)] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[var(--accent-cyan)] file:text-[#090D14] hover:file:bg-[var(--accent-cyan-hover)] file:cursor-pointer"
+                className="w-full text-xs text-[var(--text-primary)] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[var(--accent-cyan)] file:text-[var(--on-accent)] hover:file:bg-[var(--accent-cyan-hover)] file:cursor-pointer"
                 required
               />
             </div>
@@ -273,7 +273,7 @@ export function AdminStudyMaterialsClient({
             type="submit"
             disabled={isUploading || !file}
             size="sm"
-            className="bg-[var(--accent-cyan)] text-[#090D14] hover:bg-[var(--accent-cyan-hover)] font-semibold gap-2"
+            className="bg-[var(--accent-cyan)] text-[var(--on-accent)] hover:bg-[var(--accent-cyan-hover)] font-semibold gap-2"
           >
             {isUploading ? (
               <>

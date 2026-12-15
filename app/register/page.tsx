@@ -89,7 +89,7 @@ function RegisterForm(){
           If an email verification link is required, follow it before signing in.
         </p>
         <Link href={'/login?redirect='+encodeURIComponent(redirectPath)}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--accent-cyan)] px-4 py-3 text-sm font-bold text-[#06141D] hover:bg-[var(--accent-cyan-hover)]">
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--accent-cyan)] px-4 py-3 text-sm font-bold text-[var(--on-accent)] hover:bg-[var(--accent-cyan-hover)]">
           Proceed to sign in <ArrowRight className="h-4 w-4" aria-hidden="true"/>
         </Link>
       </div>:<div className="space-y-5">
