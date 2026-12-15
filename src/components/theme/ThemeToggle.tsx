@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
-import { Sun, Moon, Laptop } from 'lucide-react';
+import { Sun, Moon } from 'lucide-react';
 
 interface ThemeToggleProps {
   className?: string;
@@ -20,7 +20,7 @@ export function ThemeToggle({ className = '' }: ThemeToggleProps) {
   if (!mounted) {
     return (
       <div
-        className={`w-9 h-9 rounded-[4px] border border-[#e4e4ed] dark:border-[#2e2e42] bg-[#f4f4f9] dark:bg-[#1c1c2c] ${className}`}
+        className={`w-11 h-11 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] ${className}`}
         aria-hidden="true"
       />
     );
@@ -44,12 +44,12 @@ export function ThemeToggle({ className = '' }: ThemeToggleProps) {
       onClick={cycleTheme}
       aria-label={`Toggle theme. Currently ${isDark ? 'dark' : 'light'} theme`}
       title={`Toggle theme (current: ${theme || 'system'})`}
-      className={`min-w-[36px] min-h-[36px] p-2 flex items-center justify-center rounded-[4px] border border-[#e4e4ed] dark:border-[#2e2e42] bg-[#f4f4f9] dark:bg-[#1c1c2c] hover:bg-[#e8e8f2] dark:hover:bg-[#252538] text-[#303055] dark:text-[#e8e8f2] transition-colors focus:outline-none focus:ring-2 focus:ring-[#303055] dark:focus:ring-[#6366f1] ${className}`}
+      className={`min-w-11 min-h-11 p-2 flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] hover:border-[var(--accent-cyan)] text-[var(--text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-cyan)] ${className}`}
     >
       {isDark ? (
-        <Moon className="w-4 h-4 text-[#a0a0b8]" />
+        <Moon className="w-4 h-4 text-[var(--text-secondary)]" />
       ) : (
-        <Sun className="w-4 h-4 text-[#303055]" />
+        <Sun className="w-4 h-4 text-[var(--text-primary)]" />
       )}
     </button>
   );

@@ -43,21 +43,42 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="container-max py-10 sm:py-16 space-y-16">
+    <div className="container-max py-5 sm:py-12 space-y-12">
       {/* Editorial Starter Hero */}
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-6 sm:p-10 lg:p-12 shadow-sm space-y-8">
+      <section className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 sm:p-10 lg:p-12 shadow-sm space-y-6">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface-subtle)] border border-[var(--border)] text-xs font-mono text-[var(--accent-cyan)] font-medium">
             <span>Free & Open Curriculum</span>
             <span aria-hidden="true">•</span>
             <span>No Account Required to Start</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--text-primary)]">
             Study cybersecurity
           </h1>
           <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-            Curated video courses and hands-on practice labs arranged in clear study order. Start with foundational networking and Linux, or advance toward SOC analyst roles with packet analysis and incident response.
+            Learn with curated courses and hands-on labs. Start with networking or Linux, then build toward SOC analyst and security roles.
           </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Link
+              href="/library/net-01"
+              className="inline-flex items-center gap-2 min-h-11 px-5 py-3 rounded-lg bg-[var(--accent-cyan)] text-[var(--on-accent)] text-sm font-semibold hover:opacity-90 transition-opacity shadow-sm"
+            >
+              <span>Start with Networking</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/courses/linux-zero-to-advanced?lesson=m01-l1-what-is-a-linux-distribution"
+              className="inline-flex items-center gap-2 min-h-11 px-4 py-3 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] text-sm font-medium text-[var(--text-primary)] hover:border-[var(--accent-cyan)] transition-colors"
+            >
+              <span>Or Start with Linux</span>
+            </Link>
+            <Link
+              href="/courses"
+              className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 ml-1"
+            >
+              Browse all courses
+            </Link>
+          </div>
         </div>
 
         {/* Editor's Recommended Starter Card */}
@@ -85,27 +106,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Link
-              href="/library/net-01"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[var(--accent-cyan)] text-[#090D14] text-xs font-semibold hover:opacity-90 transition-opacity shadow-sm"
-            >
-              <span>Start with Networking</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/courses/linux-zero-to-advanced?lesson=m01-l1-what-is-a-linux-distribution"
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-cyan)] transition-colors"
-            >
-              <span>Or Start with Linux</span>
-            </Link>
-            <Link
-              href="/courses"
-              className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 ml-1"
-            >
-              Browse all courses
-            </Link>
-          </div>
+
         </div>
       </section>
 
